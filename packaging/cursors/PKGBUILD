@@ -1,0 +1,17 @@
+# Maintainer: Prantik Mandal
+# Packages the Bibata cursor theme (unmodified upstream release) for CODES OS.
+pkgname=codes-os-cursors
+pkgver=2.0.7
+pkgrel=1
+pkgdesc="Bibata Modern Classic (right-handed) cursor theme, shipped with CODES OS"
+arch=('any')
+url="https://github.com/ful1e5/Bibata_Cursor"
+# Upstream shows GPL-3.0. Confirm "only" vs "or later" before the first release.
+license=('GPL3')
+source=("Bibata-Modern-Classic-Right-${pkgver}.tar.xz::https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic-Right.tar.xz")
+sha256sums=('4f28287989c61fbf369a8220ab0549bb51971890e9f03098b7d1e728d0ed1be5')
+
+package() {
+    install -d "${pkgdir}/usr/share/icons"
+    cp -r "${srcdir}/Bibata-Modern-Classic-Right" "${pkgdir}/usr/share/icons/"
+}
